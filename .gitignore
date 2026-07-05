@@ -1,0 +1,30 @@
+*.iml
+.gradle/
+**/build/
+local.properties
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.aab
+xcuserdata/
+*.xcworkspace
+!default.xcworkspace
+Pods/
+DerivedData/
+.kotlin/
+.DS_Store
+*.hprof
+.idea/
+*.iml
+# Tooling caches
+.detekt/
+# Coverage / reports (regenerated in CI)
+**/reports/ktlint/
+# Keep local secrets out
+*.jks
+*.keystore
+google-services.json

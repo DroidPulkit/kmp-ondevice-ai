@@ -1,0 +1,92 @@
+build:
+  maxIssues: 0
+  excludeCorrectable: false
+
+config:
+  validation: true
+
+complexity:
+  LongMethod:
+    threshold: 60
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 10
+  TooManyFunctions:
+    thresholdInFiles: 30
+    thresholdInClasses: 25
+    ignoreDeprecated: true
+    ignorePrivate: true
+    ignoreOverridden: true
+  ComplexCondition:
+    threshold: 5
+  NestedBlockDepth:
+    threshold: 5
+
+coroutines:
+  GlobalCoroutineUsage:
+    active: true
+  RedundantSuspendModifier:
+    active: true
+
+empty-blocks:
+  EmptyFunctionBlock:
+    ignoreOverridden: true
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+    exceptionNames:
+      - Exception
+      - RuntimeException
+      - Throwable
+    allowedExceptionNameRegex: '(_|(ignore|expected|ignored|t|e|ex|cause).*|error|exception)'
+  SwallowedException:
+    active: true
+    ignoredExceptionTypes:
+      - InterruptedException
+      - NumberFormatException
+      - ParseException
+      - MalformedURLException
+    allowedExceptionNameRegex: '_|(ignore|expected|ignored).*'
+
+naming:
+  FunctionNaming:
+    active: true
+    functionPattern: '[a-z][a-zA-Z0-9]*'
+    ignoreAnnotated: ['Test', 'ParameterizedTest', 'RepeatedTest']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][_A-Z0-9]*'
+  # KMP platform files: OnDeviceAi.android.kt / OnDeviceAi.ios.kt
+  MatchingDeclarationName:
+    active: false
+
+style:
+  MaxLineLength:
+    maxLineLength: 140
+    excludeCommentStatements: true
+  MagicNumber:
+    active: false
+  WildcardImport:
+    active: true
+  ReturnCount:
+    max: 4
+    excludeGuardClauses: true
+  ThrowsCount:
+    max: 3
+  UnusedPrivateMember:
+    active: true
+  ForbiddenComment:
+    active: false
+
+formatting:
+  active: true
+  android: true
+  MaximumLineLength:
+    maxLineLength: 140
+  FinalNewline:
+    active: true
+  # ktlint owns indentation; avoid double-enforcement fights with formatters
+  Indentation:
+    active: false
+  NoWildcardImports:
+    active: true
