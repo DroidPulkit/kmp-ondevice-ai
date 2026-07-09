@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Tests + static analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Quality gate (tests, ktlint, detekt, coverage report)
+        run: ./gradlew qualityCheck --stacktrace
+
+      - name: Assemble library + sample
+        run: |
+          ./gradlew :ondevice-ai:assembleRelease \
+            :samples:android-app:assembleDebug \
+            --stacktrace
+
+      - name: Upload coverage HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kover-html
+          path: ondevice-ai/build/reports/kover/html
+          if-no-files-found: ignore
+
+      # Optional AI review: enable after adding OPENAI_API_KEY / anthropic secret
+      # or use GitHub Copilot code review / CodeRabbit / Cursor Bugbot on the repo.
+      # This workflow stays deterministic without paid AI secrets.
+
+  # iOS framework needs macOS + Xcode (GitHub macos runners or Bitrise macOS stack).
+  # ios:
+  #   runs-on: macos-14
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-java@v4
+  #       with: { distribution: temurin, java-version: "17" }
+  #     - run: ./gradlew :ondevice-ai:linkDebugFrameworkIosSimulatorArm64
